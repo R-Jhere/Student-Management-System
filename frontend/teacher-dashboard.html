@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard — Student Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+</head>
+<body>
+    <div class="dashboard-page">
+        <!-- Sidebar -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon">
+                        <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>
+                    </div>
+                    <div>
+                        <div class="sidebar-logo-text">Student MS</div>
+                        <div class="sidebar-logo-sub">Teacher Portal</div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-label">Management</div>
+                <button class="sidebar-link active" data-tab="addStudent">
+                    <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                    Add Student
+                </button>
+                <button class="sidebar-link" data-tab="addParent">
+                    <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                    Add Parent
+                </button>
+
+                <div class="sidebar-section-label">Academics</div>
+                <button class="sidebar-link" data-tab="addMarks">
+                    <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    Record Marks
+                </button>
+                <button class="sidebar-link" data-tab="addAttendance">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 16l2 2 4-4"/></svg>
+                    Attendance
+                </button>
+
+                <div class="sidebar-section-label">Data</div>
+                <button class="sidebar-link" data-tab="viewData">
+                    <svg viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                    View Records
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-avatar">T</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name">Teacher</div>
+                        <div class="sidebar-user-role">Administrator</div>
+                    </div>
+                    <button class="sidebar-logout" onclick="logout()" title="Sign Out">
+                        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <div class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu-btn" id="menuBtn" aria-label="Open menu">
+                        <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    </button>
+                    <div>
+                        <div class="topbar-title" id="topbarTitle">Add Student</div>
+                        <div class="topbar-subtitle">Manage students, marks, and attendance</div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <!-- Add Student -->
+                <div id="addStudent" class="tab-content active">
+                    <div class="content-card">
+                        <div class="content-card-header">
+                            <span class="content-card-title">New Student</span>
+                        </div>
+                        <div class="content-card-body">
+                            <form id="addStudentForm">
+                                <div class="form-group">
+                                    <label for="studentName">Student Name</label>
+                                    <input type="text" id="studentName" name="name" placeholder="Full name" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="rollNo">Roll Number</label>
+                                        <input type="text" id="rollNo" name="roll_no" placeholder="e.g. STU004" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="studentClass">Class</label>
+                                        <input type="text" id="studentClass" name="class" placeholder="e.g. Grade 5A" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn">Add Student</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Parent -->
+                <div id="addParent" class="tab-content">
+                    <div class="content-card">
+                        <div class="content-card-header">
+                            <span class="content-card-title">New Parent Account</span>
+                        </div>
+                        <div class="content-card-body">
+                            <form id="addParentForm">
+                                <div class="form-group">
+                                    <label for="parentName">Parent Name</label>
+                                    <input type="text" id="parentName" name="name" placeholder="Full name" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="parentEmail">Email</label>
+                                        <input type="email" id="parentEmail" name="email" placeholder="parent@email.com" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="parentPassword">Password</label>
+                                        <input type="password" id="parentPassword" name="password" placeholder="Create password" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="parentStudentId">Linked Student ID</label>
+                                    <input type="number" id="parentStudentId" name="student_id" placeholder="Student ID" required min="1">
+                                </div>
+                                <button type="submit" class="btn">Add Parent</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Marks -->
+                <div id="addMarks" class="tab-content">
+                    <div class="content-card">
+                        <div class="content-card-header">
+                            <span class="content-card-title">Record Marks</span>
+                        </div>
+                        <div class="content-card-body">
+                            <form id="addMarksForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="marksStudentId">Student ID</label>
+                                        <input type="number" id="marksStudentId" name="student_id" placeholder="ID" required min="1">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="subject">Subject</label>
+                                        <input type="text" id="subject" name="subject" placeholder="e.g. Mathematics" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="marksObtained">Marks Obtained</label>
+                                        <input type="number" id="marksObtained" name="marks" placeholder="0" required min="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="totalMarks">Total Marks</label>
+                                        <input type="number" id="totalMarks" name="total" value="100" min="1">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn">Save Marks</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Attendance -->
+                <div id="addAttendance" class="tab-content">
+                    <div class="content-card">
+                        <div class="content-card-header">
+                            <span class="content-card-title">Record Attendance</span>
+                        </div>
+                        <div class="content-card-body">
+                            <form id="addAttendanceForm">
+                                <div class="form-group">
+                                    <label for="attendanceStudentId">Student ID</label>
+                                    <input type="number" id="attendanceStudentId" name="student_id" placeholder="ID" required min="1">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="attendanceDate">Date</label>
+                                        <input type="date" id="attendanceDate" name="date" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="attendanceStatus">Status</label>
+                                        <select id="attendanceStatus" name="status" required>
+                                            <option value="Present">Present</option>
+                                            <option value="Absent">Absent</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn">Save Attendance</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View Data -->
+                <div id="viewData" class="tab-content">
+                    <div class="content-card">
+                        <div class="content-card-header">
+                            <span class="content-card-title">Student Records</span>
+                            <div style="display:flex;gap:8px;">
+                                <button class="btn btn-outline btn-sm" onclick="loadStudents()">Load Students</button>
+                                <button class="btn btn-outline btn-sm" onclick="loadParents()">Load Parents</button>
+                            </div>
+                        </div>
+                        <div class="content-card-body">
+                            <div id="dataContainer">
+                                <div class="empty-state">
+                                    <div class="empty-icon">
+                                        <svg viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                                    </div>
+                                    <p>Select an option above to view records</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    </button>
+
+    <script>
+        // Theme
+        (function(){var s=localStorage.getItem('theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');var b=document.getElementById('themeToggle');if(b)b.addEventListener('click',function(){var d=document.documentElement.getAttribute('data-theme')==='dark';var n=d?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);});})();
+
+        const API_BASE = 'http://localhost:4000/api';
+
+        if (!localStorage.getItem('teacherLoggedIn')) {
+            window.location.href = 'teacher-login.html';
+        }
+
+        // Toast
+        function showToast(message, type) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast toast-' + type;
+            toast.innerHTML = '<span class="toast-message">' + message + '</span><button class="toast-close" onclick="this.parentElement.classList.add(\'toast-exit\'); setTimeout(() => this.parentElement.remove(), 250)">&times;</button>';
+            container.appendChild(toast);
+            setTimeout(() => { toast.classList.add('toast-exit'); setTimeout(() => toast.remove(), 250); }, 3500);
+        }
+
+        // Tab titles map
+        const tabTitles = {
+            addStudent: 'Add Student',
+            addParent: 'Add Parent',
+            addMarks: 'Record Marks',
+            addAttendance: 'Attendance',
+            viewData: 'View Records'
+        };
+
+        // Sidebar nav — replaces old tab buttons
+        document.querySelectorAll('.sidebar-link[data-tab]').forEach(link => {
+            link.addEventListener('click', () => {
+                const tab = link.dataset.tab;
+                // Switch active content
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                document.querySelectorAll('.sidebar-link[data-tab]').forEach(l => l.classList.remove('active'));
+                document.getElementById(tab).classList.add('active');
+                link.classList.add('active');
+                // Update topbar title
+                document.getElementById('topbarTitle').textContent = tabTitles[tab] || tab;
+                // Close mobile sidebar
+                document.getElementById('sidebar').classList.remove('open');
+                document.getElementById('sidebarOverlay').classList.remove('active');
+            });
+        });
+
+        // Mobile menu
+        document.getElementById('menuBtn').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('sidebarOverlay').classList.toggle('active');
+        });
+        document.getElementById('sidebarOverlay').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('sidebarOverlay').classList.remove('active');
+        });
+
+        // Generic form handler
+        async function handleForm(formId, url, successMsg, intFields) {
+            document.getElementById(formId).addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = e.target.querySelector('.btn');
+                const originalText = btn.textContent;
+                btn.classList.add('btn-loading');
+                btn.textContent = 'Saving...';
+
+                const data = Object.fromEntries(new FormData(e.target));
+                (intFields || []).forEach(f => { if (data[f]) data[f] = parseInt(data[f]); });
+
+                try {
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    const result = await res.json();
+                    btn.classList.remove('btn-loading');
+                    btn.textContent = originalText;
+
+                    if (result.success) {
+                        showToast(successMsg(result), 'success');
+                        e.target.reset();
+                        const df = document.getElementById('attendanceDate');
+                        if (df) df.valueAsDate = new Date();
+                    } else {
+                        showToast(result.error || 'Operation failed', 'error');
+                    }
+                } catch (err) {
+                    btn.classList.remove('btn-loading');
+                    btn.textContent = originalText;
+                    showToast('Network error. Check your connection.', 'error');
+                }
+            });
+        }
+
+        handleForm('addStudentForm', API_BASE + '/teacher/addStudent', r => 'Student added — ID: ' + r.studentId);
+        handleForm('addParentForm', API_BASE + '/teacher/addParent', r => 'Parent added — ID: ' + r.parentId, ['student_id']);
+        handleForm('addMarksForm', API_BASE + '/teacher/addMarks', () => 'Marks saved successfully', ['student_id', 'marks', 'total']);
+        handleForm('addAttendanceForm', API_BASE + '/teacher/addAttendance', () => 'Attendance recorded', ['student_id']);
+
+        // Load Students
+        async function loadStudents() {
+            const c = document.getElementById('dataContainer');
+            c.innerHTML = '<div class="loading"><div class="spinner"></div><p class="loading-text">Loading...</p></div>';
+            try {
+                const res = await fetch(API_BASE + '/teacher/students');
+                const result = await res.json();
+                if (result.success && result.students.length) {
+                    c.innerHTML = '<div class="marks-grid">' + result.students.map(s =>
+                        '<div class="student-card">' +
+                        '<span class="student-id-tag">ID: ' + s.id + '</span>' +
+                        '<div class="student-name">' + s.name + '</div>' +
+                        '<div class="student-meta">' +
+                        '<span>Roll: ' + s.roll_no + '</span>' +
+                        '<span>Class: ' + s.class + '</span>' +
+                        '</div></div>'
+                    ).join('') + '</div>';
+                } else {
+                    c.innerHTML = '<div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><p>No students found</p></div>';
+                }
+            } catch (err) {
+                c.innerHTML = '<div class="empty-state"><p>Failed to load data</p></div>';
+            }
+        }
+
+        async function loadParents() {
+            document.getElementById('dataContainer').innerHTML = '<div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><p>Parent listing will be available in a future update</p></div>';
+        }
+
+        function logout() {
+            localStorage.removeItem('teacherLoggedIn');
+            window.location.href = 'teacher-login.html';
+        }
+
+        document.getElementById('attendanceDate').valueAsDate = new Date();
+    </script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Student Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+</head>
+<body>
+    <div class="dashboard-page">
+        <!-- Sidebar -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon">
+                        <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>
+                    </div>
+                    <div>
+                        <div class="sidebar-logo-text">Student MS</div>
+                        <div class="sidebar-logo-sub">Parent Portal</div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-label">Overview</div>
+                <a class="sidebar-link active" href="#overview">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                    Dashboard
+                </a>
+
+                <div class="sidebar-section-label">Academics</div>
+                <a class="sidebar-link" href="#marks">
+                    <svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+                    Performance
+                </a>
+                <a class="sidebar-link" href="#attendance">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 16l2 2 4-4"/></svg>
+                    Attendance
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-avatar" id="welcomeAvatar">P</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name" id="parentNameDisplay">Parent</div>
+                        <div class="sidebar-user-role">Parent Account</div>
+                    </div>
+                    <button class="sidebar-logout" onclick="logout()" title="Sign Out">
+                        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <div class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu-btn" id="menuBtn" aria-label="Open menu">
+                        <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    </button>
+                    <div>
+                        <div class="topbar-title">Progress Dashboard</div>
+                        <div class="topbar-subtitle">Academic performance overview</div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <!-- Loading -->
+                <div id="loading" class="loading">
+                    <div class="spinner"></div>
+                    <p class="loading-text">Loading dashboard...</p>
+                </div>
+
+                <div id="dashboardContent" style="display: none;">
+                    <!-- Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card sc-blue">
+                            <div class="stat-icon si-blue">
+                                <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+                            </div>
+                            <div class="stat-value" id="statSubjects">—</div>
+                            <div class="stat-label">Subjects</div>
+                        </div>
+                        <div class="stat-card sc-gold">
+                            <div class="stat-icon si-gold">
+                                <svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+                            </div>
+                            <div class="stat-value" id="statAverage">—</div>
+                            <div class="stat-label">Average</div>
+                        </div>
+                        <div class="stat-card sc-aqua">
+                            <div class="stat-icon si-aqua">
+                                <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                            </div>
+                            <div class="stat-value" id="statBest">—</div>
+                            <div class="stat-label">Best Score</div>
+                        </div>
+                        <div class="stat-card sc-grey">
+                            <div class="stat-icon si-grey">
+                                <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+                            </div>
+                            <div class="stat-value" id="statAttendance">—</div>
+                            <div class="stat-label">Attendance</div>
+                        </div>
+                    </div>
+
+                    <!-- Student Info -->
+                    <div class="content-card" id="overview">
+                        <div class="content-card-header">
+                            <span class="content-card-title">Student Information</span>
+                        </div>
+                        <div class="content-card-body">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <div class="info-label">Name</div>
+                                    <div class="info-value" id="studentName">—</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Roll Number</div>
+                                    <div class="info-value" id="studentRoll">—</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Class</div>
+                                    <div class="info-value" id="studentClass">—</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Marks -->
+                    <div class="content-card" id="marks">
+                        <div class="content-card-header">
+                            <span class="content-card-title">Academic Performance</span>
+                        </div>
+                        <div class="content-card-body">
+                            <div class="marks-grid" id="marksContainer"></div>
+                        </div>
+                    </div>
+
+                    <!-- Attendance -->
+                    <div class="content-card" id="attendance">
+                        <div class="content-card-header">
+                            <span class="content-card-title">Attendance Record</span>
+                        </div>
+                        <div class="content-card-body">
+                            <div class="attendance-summary" id="attendanceSummary">
+                                <div class="attendance-ring">
+                                    <svg viewBox="0 0 72 72">
+                                        <circle class="ring-bg" cx="36" cy="36" r="30"></circle>
+                                        <circle class="ring-fill" cx="36" cy="36" r="30"
+                                                stroke-dasharray="188.5"
+                                                stroke-dashoffset="188.5"
+                                                id="attendanceRing"></circle>
+                                    </svg>
+                                    <div class="ring-text" id="attendancePercent">—</div>
+                                </div>
+                                <div class="attendance-meta">
+                                    <h4>Attendance Overview</h4>
+                                    <p>Last 30 days</p>
+                                    <div class="attendance-breakdown">
+                                        <div class="bd-item">
+                                            <span class="bd-dot present"></span>
+                                            <span id="presentCount">0 Present</span>
+                                        </div>
+                                        <div class="bd-item">
+                                            <span class="bd-dot absent"></span>
+                                            <span id="absentCount">0 Absent</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="table-wrap">
+                                <table class="attendance-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Day</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="attendanceTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="errorContent" class="error-message" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
